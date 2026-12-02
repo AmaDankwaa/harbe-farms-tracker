@@ -1,0 +1,13 @@
+{
+  "entrypoint": "index.js",
+  "compatibilityDate": "2026-11-01",
+  "modules": [
+    { "name": "index.js", "type": "esm", "path": "./worker/index.js" },
+    { "name": "merge.js", "type": "esm", "path": "./worker/merge.js" },
+    { "name": "auth.js", "type": "esm", "path": "./worker/auth.js" },
+    { "name": "google.js", "type": "esm", "path": "./worker/google.js" },
+    { "name": "email.js", "type": "esm", "path": "./worker/email.js" }
+  ],
+  "assetsDirectory": "./dist",
+  "spa": true
+}
