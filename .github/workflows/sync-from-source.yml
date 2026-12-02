@@ -1,0 +1,33 @@
+name: Sync from source
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward main from source repo
+        run: |
+          git config user.name "AmaDankwaa"
+          git config user.email "149844291+AmaDankwaa@users.noreply.github.com"
+          git remote add source https://github.com/amadankwaa26-creator/harbe-farms-tracker.git
+          git fetch source main
+          if git merge-base --is-ancestor source/main HEAD; then
+            echo "Already up to date."
+            exit 0
+          fi
+          if git merge-base --is-ancestor HEAD source/main; then
+            git merge --ff-only source/main
+            git push origin HEAD:main
+          else
+            echo "Histories diverged - fast-forward skipped."
+          fi
