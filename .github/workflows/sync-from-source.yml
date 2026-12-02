@@ -15,19 +15,32 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: Fast-forward main from source repo
         run: |
           git config user.name "AmaDankwaa"
           git config user.email "149844291+AmaDankwaa@users.noreply.github.com"
           git remote add source https://github.com/amadankwaa26-creator/harbe-farms-tracker.git
           git fetch source main
+          echo "AmaDankwaa main: $(git rev-parse --short HEAD)"
+          echo "Source main:     $(git rev-parse --short source/main)"
           if git merge-base --is-ancestor source/main HEAD; then
-            echo "Already up to date."
-            exit 0
-          fi
-          if git merge-base --is-ancestor HEAD source/main; then
+            echo "Already up to date with source."
+          elif git merge-base --is-ancestor HEAD source/main; then
             git merge --ff-only source/main
             git push origin HEAD:main
+            echo "Fast-forwarded main to $(git rev-parse --short source/main)."
           else
-            echo "Histories diverged - fast-forward skipped."
+            echo "::error::Histories diverged - the two repos no longer share a fast-forward path."
+            exit 1
+          fi
+
+      - name: Verify project files match source
+        run: |
+          if git diff --quiet source/main HEAD -- . ':(exclude).github'; then
+            echo "All project files match the source repo."
+          else
+            echo "::error::Project files differ from the source repo:"
+            git diff --stat source/main HEAD -- . ':(exclude).github'
+            exit 1
           fi
