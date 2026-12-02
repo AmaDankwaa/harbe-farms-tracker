@@ -1,0 +1,19 @@
+{
+  "name": "Farm operations tracker",
+  "short_name": "Farm tracker",
+  "description": "Farm operations — crop, poultry and fish records, captured offline and shared with the team.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4ea",
+  "theme_color": "#17351f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
